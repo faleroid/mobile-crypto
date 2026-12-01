@@ -29,7 +29,7 @@ class HomeView extends GetView<MarketController> {
       appBar: AppBar(
         title: const Text(
           'CryptoTrack',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.w500),
         ),
         actions: [
           IconButton(

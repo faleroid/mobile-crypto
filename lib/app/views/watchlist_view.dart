@@ -91,7 +91,7 @@ class WatchlistView extends GetView<WatchlistController> {
                 title: Text(
                   coin.name,
                   style: const TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 subtitle: Text(
@@ -103,7 +103,7 @@ class WatchlistView extends GetView<WatchlistController> {
                     Text(
                       formatRupiah(coin.currentPrice),
                       style: const TextStyle(
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         fontSize: 12,
                       ),
                     ),
