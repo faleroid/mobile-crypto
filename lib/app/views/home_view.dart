@@ -1,4 +1,5 @@
 
+import 'package:cryptotrack/app/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -167,7 +168,15 @@ class HomeView extends GetView<MarketController> {
                       const Divider(height: 1),
                   itemBuilder: (context, index) {
                     final coin = coins[index];
-                    return _buildCoinItem(coin);
+                    return InkWell(
+                      onTap: () {
+                        Get.toNamed(
+                          AppRoutes.detail,
+                          arguments: coin.id,
+                        );
+                      },
+                      child: _buildCoinItem(coin),
+                    );
                   },
                 );
               }),
