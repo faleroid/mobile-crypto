@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../controllers/detail_controller.dart';
+import '../controllers/watchlist_controller.dart';
 import '../models/chart_point.dart';
 
 class DetailView extends GetView<DetailController> {
@@ -28,6 +29,35 @@ class DetailView extends GetView<DetailController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Detail Cryptocurrency'),
+        actions: [
+          Obx(() {
+            final watchlistController =
+                Get.find<WatchlistController>();
+
+            final isFavorite =
+                watchlistController.isFavorite(controller.coinId);
+
+            return IconButton(
+              onPressed: () async {
+                await watchlistController.toggleFavorite(
+                  controller.coinId,
+                );
+
+                Get.snackbar(
+                  'Watchlist',
+                  isFavorite
+                      ? 'Koin dihapus dari Watchlist'
+                      : 'Koin ditambahkan ke Watchlist',
+                  snackPosition: SnackPosition.BOTTOM,
+                );
+              },
+              icon: Icon(
+                isFavorite ? Icons.favorite : Icons.favorite_border,
+                color: isFavorite ? Colors.red : null,
+              ),
+            );
+          }),
+        ],
       ),
       body: Obx(() {
         if (controller.isLoading.value &&
