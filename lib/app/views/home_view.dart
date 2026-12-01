@@ -37,13 +37,6 @@ class HomeView extends GetView<MarketController> {
             icon: const Icon(Icons.refresh),
             tooltip: 'Refresh market',
           ),
-          IconButton(
-            onPressed: () {
-              Get.toNamed(AppRoutes.watchlist);
-            },
-            icon: const Icon(Icons.favorite_border),
-            tooltip: 'Watchlist',
-          ),
         ],
       ),
       body: Column(

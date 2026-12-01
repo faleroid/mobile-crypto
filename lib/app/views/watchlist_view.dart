@@ -20,20 +20,8 @@ class WatchlistView extends GetView<WatchlistController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Watchlist',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        actions: [
-          IconButton(
-            onPressed: controller.fetchFavoriteCoins,
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
-      ),
-      body: Obx(() {
+    return SafeArea(
+      child: Obx(() {
         if (controller.isLoading.value &&
             controller.favoriteCoins.isEmpty &&
             controller.favoriteIds.isNotEmpty) {
