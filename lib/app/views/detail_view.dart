@@ -15,7 +15,7 @@ class DetailView extends GetView<DetailController> {
   String formatRupiah(double value) {
     return NumberFormat.currency(
       locale: 'id_ID',
-      symbol: 'Rp ',
+      symbol: 'Rp',
       decimalDigits: 0,
     ).format(value);
   }
@@ -28,7 +28,7 @@ class DetailView extends GetView<DetailController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Detail Cryptocurrency'),
+        title: const Text('Detail'),
         actions: [
           Obx(() {
             final watchlistController =
@@ -46,8 +46,8 @@ class DetailView extends GetView<DetailController> {
                 Get.snackbar(
                   'Watchlist',
                   isFavorite
-                      ? 'Koin dihapus dari Watchlist'
-                      : 'Koin ditambahkan ke Watchlist',
+                      ? 'Coin deleted from Watchlist'
+                      : 'Coin successfully added to Watchlist',
                   snackPosition: SnackPosition.BOTTOM,
                 );
               },
@@ -96,7 +96,7 @@ class DetailView extends GetView<DetailController> {
 
         if (coin == null) {
           return const Center(
-            child: Text('Data cryptocurrency tidak tersedia'),
+            child: Text('Data is not available'),
           );
         }
 
@@ -124,7 +124,7 @@ class DetailView extends GetView<DetailController> {
                           coin.name,
                           style: const TextStyle(
                             fontSize: 20,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                         Text(coin.symbol.toUpperCase()),
@@ -136,15 +136,15 @@ class DetailView extends GetView<DetailController> {
               const SizedBox(height: 24),
 
               const Text(
-                'Harga Saat Ini',
+                'Current Price',
                 style: TextStyle(color: Colors.grey),
               ),
               const SizedBox(height: 6),
               Text(
                 formatRupiah(coin.currentPrice),
                 style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 25,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
 
@@ -155,10 +155,10 @@ class DetailView extends GetView<DetailController> {
               const SizedBox(height: 28),
 
               const Text(
-                'Statistik Pasar',
+                'Statistic',
                 style: TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               const SizedBox(height: 12),
@@ -175,12 +175,12 @@ class DetailView extends GetView<DetailController> {
               ),
               _buildStatGrid(
                 'Market Cap',
-                formatRupiah(coin.marketCap),
+                formatCompact(coin.marketCap),
                 Icons.account_balance,
               ),
               _buildStatGrid(
                 'Volume 24h',
-                formatRupiah(coin.totalVolume),
+                formatCompact(coin.totalVolume),
                 Icons.bar_chart,
               ),
               _buildStatGrid(
@@ -210,15 +210,6 @@ class DetailView extends GetView<DetailController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Grafik Harga',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        const SizedBox(height: 12),
-
         Obx(() {
           return Row(
             children: [1, 7, 30].map((days) {
@@ -267,7 +258,7 @@ class DetailView extends GetView<DetailController> {
             return const SizedBox(
               height: 220,
               child: Center(
-                child: Text('Data grafik tidak tersedia'),
+                child: Text('Data is not available'),
               ),
             );
           }
@@ -313,8 +304,7 @@ class DetailView extends GetView<DetailController> {
           ),
           leftTitles: AxisTitles(
             sideTitles: SideTitles(
-              showTitles: true,
-              reservedSize: 48,
+              showTitles: false,
             ),
           ),
           bottomTitles: AxisTitles(
@@ -354,7 +344,8 @@ class DetailView extends GetView<DetailController> {
         trailing: Text(
           value,
           style: const TextStyle(
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w500,
+            fontSize: 15
           ),
         ),
       ),

@@ -9,6 +9,11 @@ import 'api_config.dart';
 class ApiService {
   late final Dio _dio;
 
+  List<CoinModel>? _marketCache;
+  DateTime? _marketCacheTime;
+
+  static const Duration _cacheDuration = Duration(minutes: 1);
+
   ApiService() {
     _dio = Dio(
       BaseOptions(
@@ -23,7 +28,19 @@ class ApiService {
     );
   }
 
-  Future<List<CoinModel>> getMarkets() async {
+
+  Future<List<CoinModel>> getMarkets({
+    bool forceRefresh = false,
+  }) async {
+    // Gunakan cache jika masih berlaku.
+    if (!forceRefresh &&
+        _marketCache != null &&
+        _marketCacheTime != null &&
+        DateTime.now().difference(_marketCacheTime!) <
+            _cacheDuration) {
+      return _marketCache!;
+    }
+
     try {
       final response = await _dio.get(
         '/coins/markets',
@@ -38,11 +55,25 @@ class ApiService {
 
       final List<dynamic> data = response.data;
 
-      return data.map((json) => CoinModel.fromJson(json)).toList();
+      final result = data
+          .map((json) => CoinModel.fromJson(json))
+          .toList();
+
+      // Simpan hasil API ke cache.
+      _marketCache = result;
+      _marketCacheTime = DateTime.now();
+
+      return result;
     } on DioException catch (e) {
+      // Jika API gagal, gunakan data cache yang tersedia.
+      if (_marketCache != null) {
+        return _marketCache!;
+      }
+
       throw _handleError(e);
     }
   }
+
 
   // F3: Mengambil informasi detail sebuah koin.
   Future<CoinDetailModel> getCoinDetail(String coinId) async {

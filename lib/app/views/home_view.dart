@@ -14,7 +14,7 @@ class HomeView extends GetView<MarketController> {
   String formatRupiah(double value) {
     return NumberFormat.currency(
       locale: 'id_ID',
-      symbol: 'Rp ',
+      symbol: 'Rp',
       decimalDigits: 0,
     ).format(value);
   }
@@ -28,7 +28,7 @@ class HomeView extends GetView<MarketController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'CryptoTrack',
+          'Smartrack',
           style: TextStyle(fontWeight: FontWeight.w500),
         ),
         actions: [
@@ -49,16 +49,27 @@ class HomeView extends GetView<MarketController> {
               decoration: InputDecoration(
                 hintText: 'Search cryptocurrency...',
                 prefixIcon: const Icon(Icons.search),
+                suffixIcon: Obx(() {
+                  if (controller.searchQuery.value.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+
+                  return IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: controller.clearSearch,
+                  );
+                }),
                 filled: true,
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(30),
                   borderSide: BorderSide.none,
                 ),
                 contentPadding: const EdgeInsets.symmetric(vertical: 14),
               ),
+
             ),
           ),
-
+          const SizedBox(height: 16),
           // Market summary
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -70,11 +81,11 @@ class HomeView extends GetView<MarketController> {
                     'Top Cryptocurrency',
                     style: TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                   Text(
-                    '${controller.coins.length} koin',
+                    '${controller.coins.length} currency',
                     style: TextStyle(
                       color: Colors.grey.shade600,
                     ),
@@ -99,7 +110,7 @@ class HomeView extends GetView<MarketController> {
                       SizedBox(height: 220),
                       Center(child: CircularProgressIndicator()),
                       SizedBox(height: 16),
-                      Center(child: Text('Memuat data market...')),
+                      Center(child: Text('Loading...')),
                     ],
                   );
                 }
@@ -132,7 +143,7 @@ class HomeView extends GetView<MarketController> {
                             forceRefresh: true,
                           ),
                           icon: const Icon(Icons.refresh),
-                          label: const Text('Coba lagi'),
+                          label: const Text('Try Again'),
                         ),
                       ),
                     ],
@@ -152,7 +163,7 @@ class HomeView extends GetView<MarketController> {
                         color: Colors.grey,
                       ),
                       SizedBox(height: 12),
-                      Center(child: Text('Tidak ditemukan')),
+                      Center(child: Text('No results found')),
                     ],
                   );
                 }
@@ -182,18 +193,6 @@ class HomeView extends GetView<MarketController> {
               }),
             ),
           ),
-
-          // CoinGecko attribution
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(
-              'Data provided by CoinGecko',
-              style: TextStyle(
-                fontSize: 11,
-                color: Colors.grey.shade600,
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -217,7 +216,6 @@ class HomeView extends GetView<MarketController> {
               ),
             ),
           ),
-          const SizedBox(width: 8),
           CachedNetworkImage(
             imageUrl: coin.image,
             width: 36,
@@ -236,7 +234,7 @@ class HomeView extends GetView<MarketController> {
         coin.name,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontWeight: FontWeight.bold),
+        style: const TextStyle(fontWeight: FontWeight.w600),
       ),
       subtitle: Row(
         children: [
@@ -246,7 +244,7 @@ class HomeView extends GetView<MarketController> {
             '${isPositive ? '+' : ''}${coin.priceChangePercentage24h.toStringAsFixed(2)}%',
             style: TextStyle(
               color: isPositive ? Colors.green : Colors.red,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],
@@ -259,17 +257,17 @@ class HomeView extends GetView<MarketController> {
             child: Text(
               formatRupiah(coin.currentPrice),
               style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
               ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
           Text(
-            'MCap ${formatCompact(coin.marketCap)}',
+            'Vol ${formatCompact(coin.marketCap)}',
             style: const TextStyle(
               color: Colors.grey,
-              fontSize: 10,
+              fontSize: 12,
             ),
           ),
         ],

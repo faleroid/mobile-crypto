@@ -44,7 +44,9 @@ class MarketController extends GetxController {
     errorMessage.value = '';
 
     try {
-      final result = await apiService.getMarkets();
+      final result = await apiService.getMarkets(
+        forceRefresh: forceRefresh,
+      );
 
       coins.assignAll(result);
       hasLoaded = true;
